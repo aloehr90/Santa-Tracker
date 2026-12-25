@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa Tracker: North Pole Air Defense</title>
+<meta name="description" content="Follow Santa's sleigh around the world on a 1983-style war room big board.">
+<meta name="theme-color" content="#01040c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23020817'/><path d='M16 4 28 16 16 28 4 16z' fill='none' stroke='%23ff4b3e' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Santa Tracker</h1>
+  <p id="status" role="status"></p>
+  <p id="clock"></p>
+</header>
+<main>
+  <section id="board" class="screen" aria-label="World map">
+    <canvas id="map" role="img" aria-label="World map showing Santa's position and route. The same details are listed as text below."></canvas>
+    <div id="tip" hidden></div>
+  </section>
+
+  <section id="chase" class="screen" aria-label="Sleigh radar">
+    <canvas id="scope" role="img" aria-label="Globe centred on Santa's sleigh"></canvas>
+  </section>
+
+  <section id="term" class="screen" aria-label="Computer terminal">
+    <div id="out" role="log" tabindex="0" aria-label="Terminal output"></div>
+    <form id="cli"><label for="cmd">&gt;</label><input id="cmd" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" aria-label="Type a command, such as HELP" placeholder="TYPE HELP"></form>
+  </section>
+
+  <section id="data" class="screen">
+    <h2>Sleigh telemetry</h2>
+    <dl id="tele"></dl>
+  </section>
+
+  <section id="home" class="screen">
+    <h2><label for="town">Your rooftop</label></h2>
+    <select id="town"></select>
+    <p id="eta"></p>
+    <p id="advice"></p>
+  </section>
+
+  <section id="plan" class="screen">
+    <h2>Flight plan</h2>
+    <table><thead><tr><th scope="col">Zulu</th><th scope="col">Stop</th><th scope="col">Status</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+</main>
+<footer>
+  <div>
+    <button id="bSim" type="button">Replay the whole night</button>
+    <button id="bSound" type="button" aria-pressed="false">Sound off</button>
+  </div>
+  <p>A fan-made simulation. Not affiliated with NORAD, whose official tracker is at <a href="https://www.noradsanta.org">noradsanta.org</a>.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
